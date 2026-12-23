@@ -18,13 +18,7 @@
           if h1 != none { h1.body } else { "" }
         }
       ],
-      context {
-        let h1 = utils.current-heading(level: 1)
-        let cur = utils.current-heading(depth: self.slide-level)
-        if h1 != none and cur != none and h1.body != cur.body {
-          text(font: font-text, fill: colors.primary, h1.body)
-        }
-      },
+      text(font: font-text, fill: colors.primary, meta.purpose),
     ),
   ),
   header-right: none,
