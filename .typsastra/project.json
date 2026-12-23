@@ -1,0 +1,31 @@
+{
+  "format": "com.typsastra.project",
+  "schemaVersion": 2,
+  "createdBy": {
+    "application": "Typsastra",
+    "version": "0.10.2"
+  },
+  "project": {
+    "name": "academic-conf-pre",
+    "main": "main.typ"
+  },
+  "toolchain": {
+    "typstVersion": "0.13.0",
+    "tinymistVersion": "0.15.10",
+    "compatibility": "exact"
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "files": {
+      ".typsastra/config.json": "b56c5398f4b8d743f97f15bbc1a19135ddd7a179c78afeb5b106f0c789f20a53",
+      ".typsastra/workspace.json": "803cd05fcd54ef8a1396137212cb92989823fba3a7c197502a6d624338be8b66",
+      "figures/blue.png": "7ba49ff7fbd4fb7e9f23b2b02b08f3617e84bd5572f3d610795ecf027a93d93f",
+      "figures/green.png": "75c2f99ec49d98ff6ae5b14d8c88974d69774fa87be678952b68a8e1272482de",
+      "figures/grid1.png": "f7a9f8b2790c3ca89db0f3048df7aa5e09e2aa0588f7ff0a7c9b636535cf2cdf",
+      "figures/grid2.png": "ad0e29523ce28fbb0071dce0a69089e1e84c1a625068e36c00dda36ddc1df76d",
+      "figures/grid3.png": "88e4183fb64e08e7d093e5417676a0beb146565d0b4b289f07d4e415c0ede496",
+      "figures/image.png": "a0946e952a50e519cd1d38a3fd4e17ebcb52fb12eca794a11cdd89183799751d",
+      "main.typ": "1fc191c558fc755523721e38d343abc23cde6dad3ff517792eda8dc519272539"
+    }
+  }
+}

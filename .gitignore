@@ -1,0 +1,20 @@
+﻿# Typst build output
+*.pdf
+/build/
+/out/
+
+# Typst cache / temp
+.typst/
+*.tmp
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Package manager / environment (if any)
+/node_modules/
+.env

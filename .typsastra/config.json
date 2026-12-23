@@ -1,0 +1,14 @@
+{
+  "mainFile": "main.typ",
+  "projectId": "94cd8f938624b5520b59ca931bd31511",
+  "recommendedToolchain": null,
+  "schemaVersion": 2,
+  "scriptLanguages": [
+    {
+      "languageTag": "en-US",
+      "script": "Latn"
+    }
+  ],
+  "tables": [],
+  "terminology": []
+}
