@@ -37,7 +37,7 @@
       fill: color.lighten(92%),
       width: 100%,
       radius: if title != none { (bottom: 0.35em) } else { 0.35em },
-      inset: (x: 0.7em, y: 0.48em),
+      inset: (x: 0.7em, y: 0.7em),
       text(font: font-text, fill: colors.text, it),
     ),
   ),
