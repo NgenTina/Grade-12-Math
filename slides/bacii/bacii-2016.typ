@@ -2,18 +2,6 @@
 #import "/libs/config.typ": colors, font-text, font-title
 #import "/libs/components.typ": *
 
-// Clean, calm variation table for student review
-#let var-table(..args) = {
-  set text(size: 13.5pt)
-  table(
-    stroke: 0.65pt + colors.border,
-    align: center + horizon,
-    inset: (x: 7pt, y: 5.5pt),
-    fill: (_, y) => if y == 0 { rgb("#f8fafc") } else { white },
-    ..args,
-  )
-}
-
 // Simple boxed final answer (like a neat notebook / official grading key box)
 #let ans-box(body) = box(
   inset: (x: 0.55em, y: 0.38em),
@@ -411,10 +399,9 @@
     - *2. b.* ដោយ $f'(x) >= 0, forall x in RR$ និង $f'(x) = 0 <=> e^x = 3 <=> x = ln 3$ នោះ $f$ *ជាអនុគមន៍កើនលើ $RR$* ហើយគ្មានបរមាទេ ($f(ln 3) = ln 3$)៖
     #v(0.15em)
     #var-table(
-      columns: (2.8em, 1fr, auto, 1fr),
-      [$x$], [$-infinity$], [$ln 3$], [$+infinity$],
-      [$f'(x)$], [$+$], [$0$], [$+$],
-      [$f(x)$], [$-infinity quad arrow.tr$], [$ln 3$], [$arrow.tr quad +infinity$],
+      x: ([$-infinity$], [$ln 3$], [$+infinity$]),
+      signs: ([$+$], [$+$]),
+      f: (var-bot[$-infinity$], var-mid[$ln 3$], var-top[$+infinity$]),
     )
   ],
 )

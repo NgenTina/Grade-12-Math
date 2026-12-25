@@ -2,18 +2,6 @@
 #import "/libs/config.typ": colors, font-text, font-title
 #import "/libs/components.typ": *
 
-// Clean, calm variation table for student review
-#let var-table(..args) = {
-  set text(size: 13.5pt)
-  table(
-    stroke: 0.65pt + colors.border,
-    align: center + horizon,
-    inset: (x: 7pt, y: 5.5pt),
-    fill: (_, y) => if y == 0 { rgb("#f8fafc") } else { white },
-    ..args,
-  )
-}
-
 // Simple boxed final answer (like a neat notebook / official grading key box)
 #let ans-box(body) = box(
   inset: (x: 0.55em, y: 0.38em),
@@ -533,10 +521,17 @@
     - *អថេរភាព ៖* ដោយសារ $2x^2 > 0$ នោះ $f'(x)$ មានសញ្ញាដូច $g(x)$ ។ ដូចនេះ $f$ *ចុះដាច់ខាត* លើ $(0, alpha)$ មាន *អប្បបរមាធៀប* ត្រង់ $x = alpha$ និង *កើនដាច់ខាត* លើ $(alpha, +infinity)$ ៖
       #v(0.06em)
       #var-table(
-        columns: (2.6em, auto, 1fr, auto, 1fr),
-        [$x$], [$0$], [], [$alpha$], [$+infinity$],
-        [$f'(x)$], [#dbar()], [$-$], [$0$], [$+$],
-        [$f(x)$], [#dbar()], [$+infinity quad arrow.br$], [$f(alpha)$], [$arrow.tr quad +infinity$],
+        font-size: 12.4pt,
+        x-height: 22pt,
+        fp-height: 20pt,
+        f-height: 38pt,
+        x: ([$0$], [$alpha$], [$+infinity$]),
+        signs: ([$-$], [$+$]),
+        f: (
+          var-asym(right-top: [$+infinity$]),
+          var-min[$f(alpha)$],
+          var-top[$+infinity$],
+        ),
       )
     - *សម្រួល $f(alpha)$ ៖* ពី $g(alpha) = 0 => alpha^2 + 2 ln alpha - 4 = 0 => ln alpha = (4 - alpha^2) / 2$ ៖
       $ f(alpha) = alpha / 2 - 1 + (1 - (4 - alpha^2) / 2) / alpha = alpha / 2 - 1 + (alpha^2 - 2) / (2 alpha) = #ans-box[$alpha - 1 - 1 / alpha$] $

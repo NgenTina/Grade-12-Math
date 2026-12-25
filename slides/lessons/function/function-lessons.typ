@@ -2,18 +2,6 @@
 #import "/libs/config.typ": colors, font-text, font-title
 #import "/libs/components.typ": *
 
-// Helper for clean compact variation tables
-#let var-table(..args) = {
-  set text(size: 13.5pt)
-  table(
-    stroke: 0.7pt + colors.border,
-    align: center + horizon,
-    inset: (x: 6pt, y: 5pt),
-    fill: (_, y) => if y == 0 { colors.primary-light } else { white },
-    ..args,
-  )
-}
-
 = ទ្រឹស្តីសិក្សាអនុគមន៍
 
 == មាតិកាមេរៀន (ថ្នាក់ទី១២)
@@ -239,17 +227,15 @@
     *តារាងអថេរភាពនៃ $f(x) = x - 1 + 1 / (x - 1)$ ៖*
     #v(0.2em)
     #var-table(
-      columns: (2.4em, 1fr, auto, 1fr, auto, 1fr, auto, 1fr),
-      [$x$], [$-infinity$], [$0$], [], [$1$], [], [$2$], [$+infinity$],
-      [$f'(x)$], [$+$], [$0$], [$-$], [#dbar()], [$-$], [$0$], [$+$],
-      [$f(x)$],
-      [$ -infinity \ arrow.tr $],
-      [$-2$],
-      [$ arrow.br \ -infinity $],
-      [#dbar(height: 2.8em)],
-      [$ +infinity \ arrow.br $],
-      [$2$],
-      [$ arrow.tr \ +infinity $],
+      x: ([$-infinity$], [$0$], [$1$], [$2$], [$+infinity$]),
+      signs: ([$+$], [$-$], [$-$], [$+$]),
+      f: (
+        var-bot[$-infinity$],
+        var-max[$-2$],
+        var-asym(left-bot: [$-infinity$], right-top: [$+infinity$]),
+        var-min[$2$],
+        var-top[$+infinity$],
+      ),
     )
     #v(0.3em)
     *ពិភាក្សាចំនួនឫសសមីការ $f(x) = m$ តាមប៉ារ៉ាម៉ែត្រ $m$ ៖*
@@ -328,10 +314,9 @@
     - *ចំណុចរបត់* ៖ $f''(x) = (x + 1)e^x = 0 <=> x = -1 => I(-1, 1 - 2 / e) approx (-1, 0.26)$
     #v(0.15em)
     #var-table(
-      columns: (2.6em, 1fr, auto, 1fr),
-      [$x$], [$-infinity$], [$0$], [$+infinity$],
-      [$f'(x)$], [$-$], [$0$], [$+$],
-      [$f(x)$], [$1 quad arrow.br$], [$0$], [$arrow.tr quad +infinity$],
+      x: ([$-infinity$], [$0$], [$+infinity$]),
+      signs: ([$-$], [$+$]),
+      f: (var-top[$1$], var-min[$0$], var-top[$+infinity$]),
     )
   ],
   [
@@ -405,10 +390,13 @@
       អតិបរមា $f(e) = 1 / e approx 0.37$ ប្រសព្វអ័ក្ស $(O x)$ ត្រង់ $A(1, 0)$
     #v(0.15em)
     #var-table(
-      columns: (2.6em, auto, 1fr, auto, 1fr),
-      [$x$], [$0$], [], [$e$], [$+infinity$],
-      [$f'(x)$], [#dbar()], [$+$], [$0$], [$-$],
-      [$f(x)$], [#dbar(height: 2.2em)], [$-infinity quad arrow.tr$], [$1 / e$], [$arrow.br quad 0$],
+      x: ([$0$], [$e$], [$+infinity$]),
+      signs: ([$+$], [$-$]),
+      f: (
+        var-asym(right-bot: [$-infinity$]),
+        var-max[$1 / e$],
+        var-bot[$0$],
+      ),
     )
   ],
   [
