@@ -56,7 +56,7 @@
       place(
         center + horizon,
         block(
-          inset: (x: 2em, y: 0.9em),
+          inset: (x: 0.7em, y: 0.9em),
           fill: colors.primary-light,
           stroke: (bottom: 3pt + colors.primary),
           radius: 0.4em,
@@ -239,3 +239,58 @@
     },
   )
 }
+
+// Clean, calm variation table for student review
+#let var-table(..args) = {
+  set text(size: 13.5pt)
+  table(
+    stroke: 0.65pt + colors.border,
+    align: center + horizon,
+    inset: (x: 7pt, y: 5.5pt),
+    fill: (_, y) => if y == 0 { rgb("#f8fafc") } else { white },
+    ..args,
+  )
+}
+
+// === For Only BacII === //
+
+// Clean, calm variation table for student review
+#let var-table(..args) = {
+  set text(size: 13.5pt)
+  table(
+    stroke: 0.65pt + colors.border,
+    align: center + horizon,
+    inset: (x: 7pt, y: 5.5pt),
+    fill: (_, y) => if y == 0 { rgb("#f8fafc") } else { white },
+    ..args,
+  )
+}
+
+// Simple boxed final answer (like a neat notebook / official grading key box)
+#let ans-box(body) = box(
+  inset: (x: 0.55em, y: 0.38em),
+  baseline: 20%,
+  fill: rgb("#f8fafc"),
+  stroke: 0.85pt + colors.primary,
+  radius: 2pt,
+  body,
+)
+
+// Friendly, understated sub-section title (no heavy colored banner)
+#let q-head(body) = block(
+  width: 100%,
+  above: 0.2em,
+  below: 0.45em,
+  inset: (bottom: 0.22em),
+  stroke: (bottom: 0.7pt + colors.border),
+  text(font: font-text, fill: colors.primary, size: 1.02em, body),
+)
+
+// Quiet 2-column layout with a light vertical rule spanning only the row height
+#let two-col(left-width: 1fr, right-width: 1fr, gutter: 1.0em, left-body, right-body) = grid(
+  columns: (left-width, right-width),
+  inset: (x, _) => if x == 0 { (right: gutter) } else { (left: gutter) },
+  grid.vline(x: 1, stroke: 0.6pt + colors.border),
+  left-body,
+  right-body,
+)

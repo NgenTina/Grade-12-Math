@@ -8,4 +8,8 @@
 
 #show: theme-setup
 
-#include "slides/function.typ"
+// #include "slides/function.typ"
+// #include "slides/bacii/bacii-2016.typ"
+
+// #include "slides/bacii/bacii-2027-prep-01.typ"
+#include "slides/bacii/bacii-2027-prep-02.typ"
